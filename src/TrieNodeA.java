@@ -1,9 +1,9 @@
 public class TrieNodeA {
 
-    private TrieNodeA[] children;
-    private boolean isEndOfWord;
+    TrieNodeA[] children;
+    boolean isEndOfWord;
 
-    public TrieNodeA(boolean isEndOfWord, String symbol)
+    public TrieNodeA(boolean isEndOfWord)
     {
         this.isEndOfWord = isEndOfWord;
         children = new TrieNodeA[26];

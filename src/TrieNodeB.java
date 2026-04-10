@@ -1,8 +1,8 @@
 import java.util.*;
 
 public class TrieNodeB {
-    private Map<Character, TrieNodeB> children;
-    private boolean isEndOfWord;
+    Map<Character, TrieNodeB> children;
+    boolean isEndOfWord;
 
     public TrieNodeB()
     {
