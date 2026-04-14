@@ -1,10 +1,11 @@
 import javax.sound.midi.Soundbank;
+import javax.swing.*;
 import java.sql.SQLOutput;
 import java.util.*;
 
 public class Main
 {
-    public static void Main(String[] args)
+    public static void main(String[] args)
     {
         Scanner scanner = new Scanner(System.in);
 
@@ -34,13 +35,15 @@ public class Main
             else if(trieChoice.equals("B"))
                 handleTrieMenu(scanner, trieB, "TrieB");
             else
-                System.out.println("Invalid");
+            {
+                System.out.println("Invalid choice. Restarting program.");
+            }
 
 
         }
     }
 
-    private static void handleTrieMenu(Scanner scanner, Object trie, String name)
+    public static void handleTrieMenu(Scanner scanner, Object trie, String name)
     {
         System.out.println("Words loaded into " + name + ".");
 
@@ -51,24 +54,32 @@ public class Main
             System.out.println("0. Back");
             System.out.print("\nChoice: ");
 
-            int choice = scanner.nextInt();
 
-            if(choice == 0)
-                return;
-
-
+            String choiceString = scanner.next();
+            int choice = 0;
             String prompt;
 
-            if(choice == 1)
-                prompt = "Enter word: ";
-            else if(choice == 2)
-                prompt = "Enter prefix: ";
-            else
+            try {
+                choice = Integer.parseInt(choiceString);
+            }
+            catch(IllegalArgumentException e)
             {
-                System.out.println("Invalid input. Try again.");
-                handleTrieMenu(scanner, trie, name);
+                System.out.println("Invalid input. Restarting program.");
                 return;
             }
+
+                if (choice == 0)
+                    return;
+
+
+                if (choice == 1)
+                    prompt = "Enter word: ";
+                else if (choice == 2)
+                    prompt = "Enter prefix: ";
+                else {
+                    System.out.println("Invalid input. Restarting program.");
+                    return;
+                }
 
             System.out.print(prompt);
             String input = scanner.next();
@@ -104,6 +115,8 @@ public class Main
                         result = trieB.startsWith(input);
                     }
                 }
+
+                displayResults(name, choice, input, result);
             }
             catch(IllegalArgumentException e)
             {
@@ -116,9 +129,22 @@ public class Main
 
                 System.out.println("> [" + name +  "] Invalid input - " + reasonForError);
             }
+        }
+    }
 
+    public static void displayResults(String name, int choice, String input, boolean result) {
 
+        if (result) {
+            if (choice == 1)
+                System.out.println("> [" + name + "] True — '" + input + "' exists in the dictionary.");
+            else
+                System.out.println("> [" + name + "] True — '" + input + "' is a valid prefix.");
 
+        } else {
+            if (choice == 1)
+                System.out.println("> [" + name + "] False — '" + input + "' does not exist in the dictionary.");
+            else
+                System.out.println("> [" + name + "] False — '" + input + "' is not a valid prefix.");
         }
     }
 }

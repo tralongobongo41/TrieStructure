@@ -48,6 +48,6 @@ public class TrieB {
 
             current = current.children.get(c);
         }
-        return current.isEndOfWord;
+        return true;
     }
 }
